@@ -1,0 +1,169 @@
+* {
+    transition: all 0.3s ease;
+
+}
+
+body {
+    background-color: #141414;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    padding: 0;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #141414;
+    color: #f0f0f0;
+    padding: 30px;
+    gap: 10px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 150px rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.overlay.ativo .modal {
+    pointer-events: all;
+}
+
+.overlay.ativo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.pai {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+}
+
+.filho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 50px rgba(255, 255, 255, 0.1);
+    max-width: 100%;
+    width: 30%;
+}
+
+.filho:hover {
+    box-shadow: 0 2px 150px rgba(255, 255, 255, 0.3);
+}
+
+.filho ul {
+    list-style: none;
+    padding: 0;
+    height: 100%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+}
+
+.filho li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    gap: 5px;
+}
+
+.filho li.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.filho .btn {
+    padding: 10px 20px;
+    background-color: purple;
+    color: #141414;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+ul hr {
+    width: 5px;
+    height: 20px;
+    background-color: purple;
+    border-radius: 10px;
+    margin: 10px 10px 10px 10px;
+    border: none;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#Novo_li {
+    padding: 10px;
+    width: 100%;
+    font-weight: bolder;
+    border-radius: 10px;
+    border: none;
+    background-color: #f0f0f0;
+}
+
+form button {
+    padding: 10px 20px;
+    background-color: purple;
+    color: #141414;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bolder;
+}
+
+.btn-excluir {
+    position: absolute;
+    float: right;
+    visibility: hidden;
+    pointer-events: none;
+    padding: 0;
+    background-color: purple;
+    color: #141414;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: none;
+}
+
+li:hover .btn-excluir {
+    visibility: visible;
+    pointer-events: all;
+    padding: 2px 10px;
+    position: relative;
+}
